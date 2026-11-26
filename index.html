@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grid Six — Command &amp; Execution Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">G6</span>
+        <div>
+          <div class="brand-title">GRID SIX</div>
+          <div class="brand-sub">1 Leader + 5 Members = 6 Total • Instant Live UI</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-outline" id="btnOpenApply">Apply for Vacancy</button>
+        <button type="button" class="btn btn-gold" id="btnOpenAdmin">Lead / Admin Login</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <div>
+        <div class="pill">System-First Execution • 1 to 1.5 Hours / Day</div>
+        <h1>Grid Six Command &amp; Execution Dashboard</h1>
+        <p class="hero-desc">
+          Led by <strong>Nikhil Patel</strong>. Apply, assign tasks, or change names and see updates immediately on the board. First <strong>2 months</strong> focus on learning &amp; system setup (no salary), with <strong>output-based payouts from Month 3</strong>.
+        </p>
+      </div>
+      <div class="stats-box">
+        <div class="stat-item">
+          <span class="stat-label">Filled Slots</span>
+          <span class="stat-value" id="filledCount">2 / 5</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Open Vacancies</span>
+          <span class="stat-value gold-text" id="vacantCount">3 Slots</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Daily Target</span>
+          <span class="stat-value">1–1.5 Hrs</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Team Roster &amp; Active Roles</h2>
+        <span class="muted">Click "Apply for This Slot" on any open seat</span>
+      </div>
+      <div id="rosterGrid" class="roster-grid"></div>
+    </section>
+
+    <section class="section two-col">
+      <div class="card">
+        <h2>Submit Daily Work &amp; Task Status</h2>
+        <p class="muted small-mb">Log daily progress, hours spent, and task status.</p>
+        <form id="dailyLogForm" class="stack-form">
+          <div class="field">
+            <label for="logMemberSelect">Select Member / Role</label>
+            <select id="logMemberSelect" required></select>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="logTaskStatus">Task Status</label>
+              <select id="logTaskStatus">
+                <option value="Completed">Completed</option>
+                <option value="In Progress">In Progress</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="logHours">Time Spent</label>
+              <select id="logHours">
+                <option value="1 Hour">1 Hour</option>
+                <option value="1.5 Hours" selected>1.5 Hours</option>
+                <option value="2 Hours">2 Hours</option>
+                <option value="3 Hours">3 Hours</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="logWorkText">Today's Work Summary</label>
+            <textarea id="logWorkText" rows="3" placeholder="Describe today's work..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold full-btn">Log Daily Update</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Daily Execution Log</h2>
+        <p class="muted small-mb">Recent work updates shown immediately.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Work &amp; Status</th>
+                <th>Time &amp; Log</th>
+              </tr>
+            </thead>
+            <tbody id="dailyLogsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="section admin-panel card">
+      <div class="admin-topbar">
+        <div>
+          <span class="pill">LEAD ACCESS UNLOCKED</span>
+          <h2>System Lead Admin Panel — Nikhil Patel</h2>
+          <p class="muted">Assign tasks, approve applicants, or edit names/roles and see live changes immediately.</p>
+        </div>
+        <button type="button" class="btn btn-danger" id="btnLockAdmin">Lock Panel</button>
+      </div>
+
+      <div class="admin-block">
+        <h3>Assign Task &amp; Deadline to Role / Member</h3>
+        <form id="adminTaskForm" class="task-form">
+          <select id="adminTaskTarget" required></select>
+          <input type="text" id="adminTaskText" placeholder="Enter task to complete..." required />
+          <input type="datetime-local" id="adminTaskDeadline" />
+          <button type="submit" class="btn btn-gold">Add Task</button>
+        </form>
+      </div>
+
+      <div class="admin-block">
+        <h3>Vacancy Applications</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Preferred Role</th>
+                <th>Interview Mode</th>
+                <th>Skills / Availability</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="applicationsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-block">
+        <h3>Manage Team Slots &amp; Assigned Tasks</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Role</th>
+                <th>Assigned Member</th>
+                <th>Current Task</th>
+                <th>Controls</th>
+              </tr>
+            </thead>
+            <tbody id="adminSlotsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="applyModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Apply for Grid Six Vacancy</h3>
+        <button type="button" class="close-btn" data-close="applyModal">✕</button>
+      </div>
+      <form id="vacancyForm" class="stack-form">
+        <div class="field">
+          <label for="appName">Full Name</label>
+          <input type="text" id="appName" placeholder="Your full name" required />
+        </div>
+        <div class="field">
+          <label for="appContact">Contact (Phone / WhatsApp / Email)</label>
+          <input type="text" id="appContact" placeholder="Phone number or email" required />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="appRole">Target Role</label>
+            <select id="appRole"></select>
+          </div>
+          <div class="field">
+            <label for="appMode">Interview Mode</label>
+            <select id="appMode">
+              <option value="Online Call">Online Call</option>
+              <option value="In-Person / Offline">In-Person / Offline</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="appSkills">Relevant Skills &amp; Daily Hours (1–1.5 hrs/day)</label>
+          <textarea id="appSkills" rows="2" placeholder="Your skills, experience, and daily availability..." required></textarea>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="appAgree" required />
+          <span>I agree to Grid Six terms: 1–1.5 hrs/day, 2-month learning phase (no salary), and output-based payouts from Month 3.</span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="applyModal">Cancel</button>
+          <button type="submit" class="btn btn-gold">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminGateModal" class="modal-backdrop">
+    <div class="modal-card small-modal">
+      <div class="modal-head">
+        <h3>Lead / Admin Login</h3>
+        <button type="button" class="close-btn" data-close="adminGateModal">✕</button>
+      </div>
+      <div class="stack-form">
+        <div class="field">
+          <label for="adminPassInput">Enter Lead Password (PATEL@GRID6)</label>
+          <input type="password" id="adminPassInput" placeholder="Enter password..." />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="adminGateModal">Cancel</button>
+          <button type="button" class="btn btn-gold" id="btnVerifyPass">Unlock Panel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="privModal" class="modal-backdrop">
+    <div class="modal-card small-modal">
+      <div class="modal-head">
+        <h3>Access Denied</h3>
+        <button type="button" class="close-btn" data-close="privModal">✕</button>
+      </div>
+      <p class="danger-msg">Invalid password. Only System Lead can unlock the Admin Panel.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-gold" data-close="privModal">Okay</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
