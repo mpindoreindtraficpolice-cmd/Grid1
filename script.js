@@ -1,4 +1,4 @@
-const ADMIN_PASS = "PATEL@GRID6";
+const ADMIN_PASS = "nikhil patel";
 
 const initialSlots = [
   {
