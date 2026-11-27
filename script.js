@@ -15,7 +15,7 @@ const initialSlots = [
     id: 1,
     role: "Slot 1: Market Research + Frontend / UI",
     desc: "Chart & News Analysis + Web Interface & Visual Layout",
-    member: "Member #1 (Confirmed)",
+    member: "ANSH CHAUDHARI (Confirmed)",
     status: "filled",
     task: "Prepare daily market trend notes and UI components.",
     deadline: "",
